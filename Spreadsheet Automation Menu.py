@@ -1,19 +1,28 @@
 # Spreadsheet Automation Menu Project
+# Week 2 Alterations
 # Author: Will Hughes
 
 from datetime import datetime
 
 print("Wilhug8130  Spreadsheet Automation Menu")
 
-# Present menu to user
-print("Choose a number from the following options: ")
-print("1. Input Data")
-print("2. View Current Data")
-print("3. Generate Report")
+# Dictionary implementation
+menu_options = {
+    "1": "Input Data",
+    "2": "View Current Data",
+    "3": "Generate Report"
+    }
 
-# The next line retrieves the inputted option and stores
-# into the variable called "user_choice"
+print("Choose a number from the following options: ")
+
+# Loop variable represents each menu option in the dictionary
+for option in menu_options:
+   print(option, menu_options[option])
+
+# Retrieve user input
 user_choice = input()
 
-# Week 1 Assignment requirement - output user choice with current date/time
-print("You selected ", user_choice, " at ", str(datetime.now()))
+if user_choice in menu_options:
+    print("You selected option", user_choice, "at", str(datetime.now()))
+else:
+    print("Error: Invalid choice selected")
